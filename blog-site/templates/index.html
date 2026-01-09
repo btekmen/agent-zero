@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Blog{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1>Welcome to My Blog</h1>
+        <p>Thoughts, stories, and ideas</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="posts-grid">
+        {% if posts %}
+            {% for post in posts %}
+                <article class="post-card">
+                    <div class="post-header">
+                        <h2><a href="{{ url_for('view_post', post_id=post.id) }}">{{ post.title }}</a></h2>
+                        <div class="post-meta">
+                            <span class="author">By {{ post.author }}</span>
+                            <span class="date">{{ post.created_at.strftime('%B %d, %Y') }}</span>
+                        </div>
+                    </div>
+                    <div class="post-excerpt">
+                        {{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}
+                    </div>
+                    {% if post.tags %}
+                        <div class="post-tags">
+                            {% for tag in post.tags.split(',') %}
+                                <span class="tag">{{ tag.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    <a href="{{ url_for('view_post', post_id=post.id) }}" class="read-more">Read More →</a>
+                </article>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <h2>No posts yet</h2>
+                <p>Start creating your first blog post from the admin panel!</p>
+                <a href="{{ url_for('admin') }}" class="btn btn-primary">Go to Admin</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
